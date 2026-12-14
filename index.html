@@ -10,12 +10,13 @@
 <style>
 :root{
   --red:#862633; --red-dark:#6b1d27; --red-soft:#f7ecee;
-  --ink:#1b1b1b; --muted:#606060; --line:#e3e3e3; --bg:#fff; --bg-soft:#f6f6f4;
+  --ink:#1b1b1b; --muted:#606060; --line:#e2e0dc;
+  --page:#f3f2ef; --card:#fff; --tint:#f8f7f4;
   --header-h:56px; --font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);font-size:16px;line-height:1.75;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;word-break:keep-all}
+body{font-family:var(--font);font-size:16px;line-height:1.75;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:var(--red);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 ul,ol{padding-left:1.25rem}
@@ -25,9 +26,9 @@ p:last-child{margin-bottom:0}
 small{font-size:.85em;color:var(--muted)}
 
 /* 헤더 */
-.site-header{position:sticky;top:0;z-index:100;height:var(--header-h);background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 1.25rem}
+.site-header{position:sticky;top:0;z-index:100;height:var(--header-h);background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 1.25rem}
 .header-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1120px;margin:0 auto}
-.site-logo{font-weight:700;font-size:.95rem;color:var(--ink)}
+.site-logo{font-weight:700;font-size:.95rem}
 .site-logo b{color:var(--red)}
 .header-nav{display:flex;align-items:center;gap:1rem}
 .header-nav a{font-size:.85rem;color:var(--muted);text-decoration:none}
@@ -52,7 +53,7 @@ small{font-size:.85em;color:var(--muted)}
 
 /* 핵심 정보 3칸 */
 .facts{max-width:1120px;margin:-2.25rem auto 0;padding:0 1.25rem;position:relative}
-.facts-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.facts-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
 .fact{padding:1.1rem 1.4rem}
 .fact+.fact{border-left:1px solid var(--line)}
 .fact dt{font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:.15rem}
@@ -60,52 +61,56 @@ small{font-size:.85em;color:var(--muted)}
 .fact dd small{display:block;font-weight:400;font-size:.8rem}
 
 /* 레이아웃 */
-.layout{max-width:1120px;margin:0 auto;padding:2.75rem 1.25rem 3rem;display:grid;grid-template-columns:220px minmax(0,1fr);gap:3rem;align-items:start}
-.content{max-width:760px;min-width:0}
+.layout{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 3rem;display:grid;grid-template-columns:210px minmax(0,1fr);gap:2.5rem;align-items:start}
+.content{max-width:800px;min-width:0}
 
 /* 목차 */
 .sidebar{position:sticky;top:calc(var(--header-h) + 1.5rem);max-height:calc(100vh - var(--header-h) - 3rem);overflow-y:auto}
 .toc-heading{font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:.6rem}
-.toc-list{list-style:none;padding:0;border-left:1px solid var(--line)}
+.toc-list{list-style:none;padding:0;border-left:1px solid #d5d2cc}
 .toc-list li{margin:0}
 .toc-link{display:block;font-size:.86rem;color:var(--muted);text-decoration:none;padding:.32rem .9rem;border-left:2px solid transparent;margin-left:-1px;line-height:1.45}
 .toc-link:hover{color:var(--red)}
 .toc-link.active{color:var(--red);font-weight:700;border-left-color:var(--red)}
 .toc-link.sub-link{font-size:.8rem;padding-left:1.7rem}
 
-/* 섹션 */
-.section{margin-bottom:4rem;scroll-margin-top:calc(var(--header-h) + 1.25rem)}
-.section-hd{display:flex;align-items:baseline;gap:.6rem;margin-bottom:1.25rem;padding-bottom:.7rem;border-bottom:2px solid var(--ink)}
-.section-num{font-size:.95rem;font-weight:800;color:var(--red)}
-.section-hd h2{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1.35}
-.sub{margin-top:2rem;scroll-margin-top:calc(var(--header-h) + 1.25rem)}
-.sub h3{font-size:1.08rem;font-weight:700;margin-bottom:.6rem;letter-spacing:-.01em}
-.sub h4{font-size:.95rem;font-weight:700;margin:1.4rem 0 .5rem}
+/* 섹션 = 흰 카드 */
+.section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.75rem 2rem 2rem;margin-bottom:1.5rem;scroll-margin-top:calc(var(--header-h) + 1rem)}
+.section-hd{display:flex;align-items:center;gap:.7rem;margin-bottom:1.25rem;padding-bottom:.9rem;border-bottom:2px solid var(--ink)}
+.section-num{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:.85rem;font-weight:700;flex-shrink:0}
+.section-hd h2{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+/* 소단락 = 구분선으로 나눔 */
+.sub{margin-top:1.75rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.sub.first{margin-top:0;padding-top:0;border-top:0}
+.sub h3{font-size:1.05rem;font-weight:700;margin-bottom:.6rem;letter-spacing:-.01em;padding-left:.65rem;border-left:3px solid var(--red);line-height:1.4}
 .lead{color:var(--muted);margin-bottom:1rem}
 
 /* 번호·라벨 행 */
-.rows{list-style:none;padding:0;margin:.75rem 0 1rem;border-top:1px solid var(--line)}
+.rows{list-style:none;padding:0 1.1rem;margin:.75rem 0 1rem;background:var(--tint);border:1px solid var(--line);border-radius:10px}
 .rows li{display:flex;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line);margin:0}
+.rows li:last-child{border-bottom:0}
 .rows .k{flex-shrink:0;min-width:2rem;font-weight:700;color:var(--red);font-size:.9rem}
 .rows .k.wide{min-width:6.5rem;font-size:1.05rem}
 .rows .v small{display:block}
 
 /* 강조·참고 */
-.key{background:var(--red-soft);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin:1.25rem 0;font-weight:600}
+.key{background:var(--red-soft);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin:1.1rem 0;font-weight:600}
 .key small{display:block;font-weight:400;margin-top:.2rem}
-.note{font-size:.92rem;color:var(--muted);margin:.8rem 0}
-.note b{color:var(--ink)}
+.note{font-size:.92rem;color:#4d4d4d;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:.65rem .95rem;margin:.6rem 0}
+.note b{color:var(--ink);margin-right:.35rem}
 
 /* 4단계 흐름 */
-.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.25rem 0}
-.flow li{border:1px solid var(--line);border-radius:10px;padding:1rem;margin:0}
+.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.25rem 0 0}
+.flow li{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:0}
 .flow .n{display:block;font-size:.8rem;font-weight:800;color:var(--red);margin-bottom:.2rem}
 .flow strong{display:block;margin-bottom:.3rem;line-height:1.4}
 .flow p{font-size:.86rem;color:var(--muted);line-height:1.6}
 
-/* 2단 */
+/* 2단 박스 */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1rem 0}
 .box{border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}
+.box.no{background:#fbf3f3}
+.box.yes{background:#f2f8f3}
 .box-title{font-weight:700;margin-bottom:.4rem}
 .box ul{list-style:none;padding:0}
 .box li{position:relative;padding-left:1.4rem;font-size:.94rem}
@@ -114,7 +119,7 @@ small{font-size:.85em;color:var(--muted)}
 .box.yes li::before{content:'✓';color:#1a6b30}
 
 /* 체크리스트 */
-.checklist{background:var(--bg-soft);border-radius:10px;padding:1.1rem 1.25rem;margin-top:1.25rem}
+.checklist{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-top:1rem}
 .checklist-title{font-weight:700;margin-bottom:.5rem}
 .cl-item{display:flex;align-items:flex-start;gap:.65rem;padding:.35rem 0;cursor:pointer;user-select:none}
 .cl-box{width:19px;height:19px;border:2px solid #aaa;border-radius:4px;flex-shrink:0;margin-top:4px;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -123,33 +128,50 @@ small{font-size:.85em;color:var(--muted)}
 .cl-item.checked .cl-label{color:#999;text-decoration:line-through}
 .cl-reset{margin-top:.5rem;font-family:var(--font);font-size:.8rem;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
 
+/* 저작권 설정 아코디언 */
+.acc{border:1px solid var(--line);border-radius:12px;margin-top:.75rem;overflow:hidden;scroll-margin-top:calc(var(--header-h) + 1rem)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.9rem;padding:1rem 1.2rem;background:var(--tint)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{background:var(--red-soft)}
+.acc[open] summary{background:var(--red-soft);border-bottom:1px solid var(--line)}
+.acc-num{font-size:1.25rem;font-weight:800;color:var(--red);flex-shrink:0;line-height:1}
+.acc-title{flex:1;min-width:0;line-height:1.45}
+.acc-title strong{display:block;font-size:1.05rem}
+.acc-title small{display:block;font-size:.86rem}
+.acc-icon{flex-shrink:0;font-size:1.5rem;line-height:1;color:var(--muted);transition:transform .2s}
+.acc[open] .acc-icon{transform:rotate(45deg);color:var(--red)}
+.acc-body{padding:1.25rem 1.2rem 1.4rem;background:var(--card)}
+.acc-body h4{font-size:.95rem;font-weight:700;margin:1.4rem 0 .5rem}
+
 /* 공개 옵션 카드 */
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:0 0 1rem}
 .opt{border:1px solid var(--line);border-top:4px solid;border-radius:10px;padding:1.1rem}
-.opt.ok{border-top-color:#2e9e52}
-.opt.hold{border-top-color:#d99a00}
-.opt.off{border-top-color:var(--red)}
+.opt.ok{border-top-color:#2e9e52;background:#f2f8f3}
+.opt.hold{border-top-color:#d99a00;background:#fdf8ea}
+.opt.off{border-top-color:var(--red);background:#fbf3f3}
 .opt h4{font-size:1.1rem;font-weight:800;margin:0 0 .6rem}
 .opt h4 small{font-weight:600;margin-left:.3rem}
 .opt dt{font-size:.76rem;font-weight:700;color:var(--muted);margin-top:.6rem}
 .opt dd{font-size:.92rem;line-height:1.6}
 
 /* 정의 목록·표 */
-.defs{margin:.75rem 0;border-top:1px solid var(--line)}
+.defs{margin:0 0 1rem;padding:0 1.1rem;background:var(--tint);border:1px solid var(--line);border-radius:10px}
 .defs div{display:flex;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.defs div:last-child{border-bottom:0}
 .defs dt{flex-shrink:0;width:4.5rem;font-weight:700;color:var(--red)}
-.tbl-wrap{overflow-x:auto;margin:.75rem 0}
+.tbl-wrap{overflow-x:auto;margin:0 0 1rem;border:1px solid var(--line);border-radius:10px}
 table{width:100%;border-collapse:collapse;font-size:.94rem}
-th,td{text-align:left;padding:.7rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.8rem;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:.8rem;color:var(--muted);font-weight:600;background:var(--tint)}
 td.code{font-weight:800;color:var(--red);white-space:nowrap}
 td.name{font-weight:700;white-space:nowrap}
 
 /* FAQ */
-.faq-section{background:var(--bg-soft);padding:3rem 1.25rem}
-.faq-inner{max-width:760px;margin:0 auto}
-.faq-heading{font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1.1rem}
-.faq-item{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem;overflow:hidden}
+.faq-section{border-top:1px solid var(--line);padding:3rem 1.25rem}
+.faq-inner{max-width:800px;margin:0 auto}
+.faq-heading{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1.1rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem;overflow:hidden}
 .faq-q{width:100%;background:none;border:0;padding:1rem 1.2rem;text-align:left;font:600 .98rem/1.5 var(--font);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .faq-q:hover,.faq-q[aria-expanded="true"]{color:var(--red)}
 .faq-icon{flex-shrink:0;font-size:1.3rem;line-height:1;color:var(--muted);transition:transform .25s}
@@ -160,7 +182,7 @@ td.name{font-weight:700;white-space:nowrap}
 /* 모달 */
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center}
 .modal-backdrop.open{display:flex}
-.modal-card{background:var(--bg);border-radius:12px;padding:1.6rem 1.8rem;width:min(360px,90vw);position:relative;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.modal-card{background:var(--card);border-radius:12px;padding:1.6rem 1.8rem;width:min(360px,90vw);position:relative;box-shadow:0 8px 32px rgba(0,0,0,.22)}
 .modal-close{position:absolute;top:.6rem;right:.7rem;background:none;border:0;cursor:pointer;font-size:1.4rem;color:var(--muted);line-height:1}
 .modal-title{font-weight:700;padding-bottom:.8rem;margin-bottom:.9rem;border-bottom:1px solid var(--line)}
 .modal-row{display:flex;gap:.8rem;margin-bottom:.5rem;font-size:.95rem}
@@ -183,7 +205,7 @@ td.name{font-weight:700;white-space:nowrap}
 /* 반응형 */
 @media (max-width:900px){
   .layout{grid-template-columns:1fr;gap:0}
-  .sidebar{position:fixed;top:0;left:-280px;width:260px;height:100vh;max-height:none;background:var(--bg);z-index:90;padding:4.5rem 1.5rem 2rem;box-shadow:4px 0 20px rgba(0,0,0,.12);transition:left .28s ease}
+  .sidebar{position:fixed;top:0;left:-280px;width:260px;height:100vh;max-height:none;background:var(--card);z-index:90;padding:4.5rem 1.5rem 2rem;box-shadow:4px 0 20px rgba(0,0,0,.12);transition:left .28s ease}
   .sidebar.open{left:0}
   .hamburger{display:flex}
   .header-nav .btn-header{display:none}
@@ -195,17 +217,21 @@ td.name{font-weight:700;white-space:nowrap}
   .facts-grid{grid-template-columns:1fr}
   .fact+.fact{border-left:0;border-top:1px solid var(--line)}
   .opts,.two-col,.footer-inner{grid-template-columns:1fr}
+  .section{padding:1.4rem 1.15rem 1.5rem}
   .rows .k.wide{min-width:5rem;font-size:.95rem}
-  .section-hd h2{font-size:1.25rem}
+  .section-hd h2{font-size:1.2rem}
+  .acc summary{padding:.9rem 1rem}
+  .acc-body{padding:1.1rem 1rem 1.2rem}
 }
 @media print{
-  .site-header,.sidebar,.hero-actions,.faq-section,.site-footer,.overlay,.scroll-top-btn,.modal-backdrop,.cl-reset{display:none!important}
+  .site-header,.sidebar,.hero-actions,.faq-section,.site-footer,.overlay,.scroll-top-btn,.modal-backdrop,.cl-reset,.acc-icon{display:none!important}
+  body{background:#fff;font-size:11pt}
   .hero{background:#fff;color:#000;padding:1rem 0;border-bottom:2px solid #000}
   .facts{margin-top:1rem}
   .facts-grid{box-shadow:none}
   .layout{display:block;padding:1rem 0}
-  .sub,.opt,.flow li,table{page-break-inside:avoid}
-  body{font-size:11pt}
+  .section{border:0;padding:0;margin-bottom:2rem}
+  .sub,.opt,.flow li,table,.acc{page-break-inside:avoid}
 }
 </style>
 </head>
@@ -260,7 +286,7 @@ td.name{font-weight:700;white-space:nowrap}
       <li><a href="#s5-2" class="toc-link sub-link">② AI 활용 동의</a></li>
       <li><a href="#s5-3" class="toc-link sub-link">③ CCL</a></li>
       <li><a href="#section-6" class="toc-link">6. 승인과 동의서 제출</a></li>
-      <li><a href="#section-7" class="toc-link">7. 제출 후</a></li>
+      <li><a href="#section-7" class="toc-link">7. 제출 후 참고사항</a></li>
     </ul>
   </aside>
 
@@ -272,7 +298,7 @@ td.name{font-weight:700;white-space:nowrap}
 
       <div class="key">
         2026년 2월 졸업생부터 인쇄본 제출이 폐지되었습니다.
-        <small>dCollection에 파일을 올리고, 구글 폼으로 저작권 동의서만 내면 됩니다. 도서관에 방문하지 않아도 됩니다.</small>
+        <small>dCollection에 파일을 올리고, 구글 폼으로 저작권 동의서만 내면 됩니다. 도서관 방문은 필요 없습니다.</small>
       </div>
 
       <!-- ★ 학기마다 수정: 02번의 날짜 -->
@@ -288,8 +314,8 @@ td.name{font-weight:700;white-space:nowrap}
     <section class="section" id="section-2" aria-labelledby="s2-title">
       <div class="section-hd"><span class="section-num">2</span><h2 id="s2-title">논문 파일 준비</h2></div>
 
-      <div class="sub" style="margin-top:0">
-        <h3>PDF에 들어가야 하는 것</h3>
+      <div class="sub first">
+        <h3>PDF 구성</h3>
         <p class="lead">아래 다섯 가지를 순서대로 하나의 PDF로 합칩니다.</p>
         <ol class="rows">
           <li><span class="k">01</span><div class="v"><strong>앞표지</strong><small>학위명, 제목, 이름, 학과, 대학명, 졸업년도 · 1장</small></div></li>
@@ -302,10 +328,10 @@ td.name{font-weight:700;white-space:nowrap}
       </div>
 
       <div class="sub">
-        <h3>올리기 전에 확인하세요</h3>
+        <h3>파일 점검 사항</h3>
         <div class="two-col">
           <div class="box no">
-            <div class="box-title">이런 파일은 접수되지 않습니다</div>
+            <div class="box-title">접수 불가</div>
             <ul>
               <li>한글(.hwp), 워드(.doc) 원본 파일</li>
               <li>서명이 빠진 승인서·검인서</li>
@@ -313,31 +339,31 @@ td.name{font-weight:700;white-space:nowrap}
             </ul>
           </div>
           <div class="box yes">
-            <div class="box-title">이렇게 준비합니다</div>
+            <div class="box-title">제출 조건</div>
             <ul>
               <li>20MB 이하의 PDF 파일 하나</li>
               <li>지도교수와 심사위원의 서명이 들어간 파일</li>
-              <li>CV의 개인정보는 이름만 남기기</li>
+              <li>CV의 개인정보는 이름만 기재</li>
             </ul>
           </div>
         </div>
-        <p class="note"><b>CV에서 지울 항목</b> 자택 주소, 학교 주소, 생년월일, 휴대폰 번호, 사무실 전화번호, 개인 이메일 주소</p>
+        <p class="note"><b>CV 삭제 항목</b> 자택 주소, 학교 주소, 생년월일, 휴대폰 번호, 사무실 전화번호, 개인 이메일 주소</p>
 
         <div class="checklist" role="region" aria-label="제출 전 체크리스트">
           <div class="checklist-title">제출 전 체크리스트</div>
-          <label class="cl-item" data-key="cl1"><input type="checkbox" hidden><span class="cl-box" aria-hidden="true"></span><span class="cl-label">앞표지, 속표지, 승인서, 검인서가 모두 들어 있다</span></label>
-          <label class="cl-item" data-key="cl2"><input type="checkbox" hidden><span class="cl-box" aria-hidden="true"></span><span class="cl-label">승인서와 검인서에 지도교수, 심사위원 전원의 서명이 있다</span></label>
-          <label class="cl-item" data-key="cl3"><input type="checkbox" hidden><span class="cl-box" aria-hidden="true"></span><span class="cl-label">CV에서 주소, 생년월일, 연락처, 이메일을 지웠다</span></label>
-          <label class="cl-item" data-key="cl4"><input type="checkbox" hidden><span class="cl-box" aria-hidden="true"></span><span class="cl-label">PDF 파일 하나로 합쳤다</span></label>
-          <label class="cl-item" data-key="cl5"><input type="checkbox" hidden><span class="cl-box" aria-hidden="true"></span><span class="cl-label">파일 크기가 20MB 이하다</span></label>
+          <label class="cl-item"><span class="cl-box" aria-hidden="true"></span><span class="cl-label">앞표지, 속표지, 승인서, 검인서 포함</span></label>
+          <label class="cl-item"><span class="cl-box" aria-hidden="true"></span><span class="cl-label">승인서와 검인서에 지도교수, 심사위원 전원 서명</span></label>
+          <label class="cl-item"><span class="cl-box" aria-hidden="true"></span><span class="cl-label">CV에서 주소, 생년월일, 연락처, 이메일 삭제</span></label>
+          <label class="cl-item"><span class="cl-box" aria-hidden="true"></span><span class="cl-label">PDF 파일 하나로 병합</span></label>
+          <label class="cl-item"><span class="cl-box" aria-hidden="true"></span><span class="cl-label">파일 크기 20MB 이하</span></label>
           <button class="cl-reset" id="clReset" type="button">체크 초기화</button>
         </div>
       </div>
 
       <div class="sub">
-        <h3>여백, 글꼴 등 작성 양식</h3>
-        <p>세부 작성 양식은 학사팀 소관입니다. 「대학원 학위논문 작성지침」을 따르고, 궁금한 점은 학사팀(279-2442)에 문의해 주세요.</p>
-        <p class="note"><b>지침과 템플릿 위치</b> <a href="https://podium.postech.ac.kr/" target="_blank" rel="noopener">PODIUM</a> &gt; 상단 메뉴 더보기(···) &gt; 규정집 &gt; 제2편 학칙 &gt; 제3장 학위수여규정 &gt; D03-3-1~1</p>
+        <h3>작성 양식</h3>
+        <p>여백, 글꼴, 인용 형식 등 세부 작성 양식은 학사팀 소관입니다. 「대학원 학위논문 작성지침」을 따르고, 문의는 학사팀(279-2442)으로 해 주세요.</p>
+        <p class="note"><b>지침·템플릿 위치</b> <a href="https://podium.postech.ac.kr/" target="_blank" rel="noopener">PODIUM</a> &gt; 상단 메뉴 더보기(···) &gt; 규정집 &gt; 제2편 학칙 &gt; 제3장 학위수여규정 &gt; D03-3-1~1</p>
       </div>
     </section>
 
@@ -345,19 +371,21 @@ td.name{font-weight:700;white-space:nowrap}
     <section class="section" id="section-3" aria-labelledby="s3-title">
       <div class="section-hd"><span class="section-num">3</span><h2 id="s3-title">로그인</h2></div>
 
-      <!-- ★ 학기마다 수정 -->
-      <div class="key">제출자 로그인 인증은 2027.01.04(월)부터 할 수 있습니다.</div>
-
-      <ol class="rows">
-        <li><span class="k">01</span><div class="v"><strong>제출자 로그인 인증</strong><br><a href="https://postech.dcollection.net/login" target="_blank" rel="noopener">dCollection</a> 로그인 화면에서 [제출자 로그인 인증]을 누르고 POVIS 아이디, 이름, 이메일을 입력합니다.</div></li>
-        <li><span class="k">02</span><div class="v"><strong>비밀번호 설정</strong><br>받은 메일의 인증 URL을 눌러 비밀번호를 정합니다.</div></li>
-        <li><span class="k">03</span><div class="v"><strong>로그인</strong><br>POVIS 아이디와 방금 정한 비밀번호로 로그인합니다.</div></li>
-      </ol>
+      <div class="sub first">
+        <h3>로그인 절차</h3>
+        <!-- ★ 학기마다 수정 -->
+        <div class="key">제출자 로그인 인증은 2027.01.04(월)부터 가능합니다.</div>
+        <ol class="rows">
+          <li><span class="k">01</span><div class="v"><strong>제출자 로그인 인증</strong><br><a href="https://postech.dcollection.net/login" target="_blank" rel="noopener">dCollection</a> 로그인 화면에서 [제출자 로그인 인증]을 누르고 POVIS 아이디, 이름, 이메일을 입력합니다.</div></li>
+          <li><span class="k">02</span><div class="v"><strong>비밀번호 설정</strong><br>받은 메일의 인증 URL을 눌러 비밀번호를 정합니다.</div></li>
+          <li><span class="k">03</span><div class="v"><strong>로그인</strong><br>POVIS 아이디와 설정한 비밀번호로 로그인합니다.</div></li>
+        </ol>
+      </div>
 
       <div class="sub">
-        <h3>로그인이 안 될 때</h3>
+        <h3>로그인 불가 시 수동 등록</h3>
         <p>졸업 정산 신청을 기간 내에 하지 않으면 로그인할 수 없습니다. 아래 정보를 담당자 메일(<a href="mailto:ekdls6816@postech.ac.kr">ekdls6816@postech.ac.kr</a>)로 보내 주시면 수동으로 등록해 드립니다.</p>
-        <p class="note"><b>보낼 정보</b> 학번, 이름, 학과명, 전화번호, 이메일 주소</p>
+        <p class="note"><b>필요 정보</b> 학번, 이름, 학과명, 전화번호, 이메일 주소</p>
       </div>
     </section>
 
@@ -365,10 +393,10 @@ td.name{font-weight:700;white-space:nowrap}
     <section class="section" id="section-4" aria-labelledby="s4-title">
       <div class="section-hd"><span class="section-num">4</span><h2 id="s4-title">업로드와 메타데이터 입력</h2></div>
 
-      <div class="sub" style="margin-top:0">
-        <h3>[원문등록 ON]을 켜고 올리기</h3>
+      <div class="sub first">
+        <h3>원문등록 ON</h3>
         <p>파일을 올릴 때 [원문등록 ON]을 켜면 제목, 초록, 목차가 자동으로 채워집니다.</p>
-        <p class="note"><b>꼭 확인</b> 영문 제목 뒤에 학교명(Pohang University of Science and Technology)이 붙어 나오는 일이 잦습니다. 자동 입력된 내용을 확인하고 학교명은 지워 주세요.</p>
+        <p class="note"><b>확인</b> 영문 제목 뒤에 학교명(Pohang University of Science and Technology)이 붙어 나오는 일이 잦습니다. 자동 입력된 내용을 확인하고 학교명은 지워 주세요.</p>
       </div>
 
       <div class="sub">
@@ -381,112 +409,130 @@ td.name{font-weight:700;white-space:nowrap}
     <!-- 5. 저작권 설정 -->
     <section class="section" id="section-5" aria-labelledby="s5-title">
       <div class="section-hd"><span class="section-num">5</span><h2 id="s5-title">저작권 설정</h2></div>
-      <p class="lead">세 가지를 정합니다. 원문을 공개할지, AI 서비스에 활용해도 되는지, 다른 사람이 어떤 조건으로 쓸 수 있는지(CCL)입니다.</p>
+      <p class="lead">세 가지를 설정합니다. 항목을 누르면 내용이 펼쳐집니다.</p>
 
       <!-- ① 원문 공개 -->
-      <div class="sub" id="s5-1">
-        <h3>① 원문 공개</h3>
-        <p>내 논문 원문을 온라인에 공개할지 선택합니다.</p>
+      <details class="acc" id="s5-1">
+        <summary>
+          <span class="acc-num">①</span>
+          <span class="acc-title"><strong>원문 공개</strong><small>논문 원문을 온라인에 공개할지 선택</small></span>
+          <span class="acc-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="acc-body">
+          <div class="opts">
+            <div class="opt ok">
+              <h4>동의</h4>
+              <dl>
+                <dt>공개 시점</dt><dd>졸업 후 1개월 뒤부터 검색·열람 가능</dd>
+                <dt>권장 대상</dt><dd>특허 출원이나 저널 게재를 이미 마친 경우</dd>
+                <dt>연구 실적</dt><dd><a href="https://www.riss.kr/index.do" target="_blank" rel="noopener">RISS</a>, 네이버, Google Scholar 등에서 검색·인용 가능</dd>
+              </dl>
+            </div>
+            <div class="opt hold">
+              <h4>조건부동의<small>(엠바고)</small></h4>
+              <dl>
+                <dt>공개 시점</dt><dd>설정한 공개 일자 이후<br><small>6개월~3년 이내 권장</small></dd>
+                <dt>권장 대상</dt><dd>연구소 연계 과제, 특허 출원 예정, 학술지 투고 준비 중</dd>
+                <dt>연구 실적</dt><dd>공개 일자 이후 '동의'와 동일</dd>
+              </dl>
+            </div>
+            <div class="opt off">
+              <h4>비공개</h4>
+              <dl>
+                <dt>공개 시점</dt><dd>영구적으로 검색·열람 차단</dd>
+                <dt>권장 대상</dt><dd>예외적인 경우<br><small>지도교수와 협의 필요</small></dd>
+                <dt>연구 실적</dt><dd>검색 차단으로 인용 불가</dd>
+              </dl>
+            </div>
+          </div>
 
-        <div class="opts">
-          <div class="opt ok">
-            <h4>동의</h4>
-            <dl>
-              <dt>공개 시점</dt><dd>졸업 후 1개월 뒤부터 검색·열람 가능</dd>
-              <dt>이런 경우</dt><dd>특허 출원이나 저널 게재를 이미 마친 경우</dd>
-              <dt>연구 실적</dt><dd><a href="https://www.riss.kr/index.do" target="_blank" rel="noopener">RISS</a>, 네이버, Google Scholar 등에서 검색·인용 가능</dd>
-            </dl>
+          <div class="key">
+            비공개를 선택하면 검색이 차단되어 인용할 수 없고, 추후 연구 실적 증빙에 불리합니다.
+            <small>공개를 미뤄야 한다면 비공개보다 조건부동의가 대체로 유리합니다.</small>
           </div>
-          <div class="opt hold">
-            <h4>조건부동의<small>(엠바고)</small></h4>
-            <dl>
-              <dt>공개 시점</dt><dd>설정한 공개 일자 이후<br><small>6개월~3년 이내 권장</small></dd>
-              <dt>이런 경우</dt><dd>연구소 연계 과제, 특허 출원 예정, 학술지 투고 준비 중</dd>
-              <dt>연구 실적</dt><dd>공개 일자가 지나면 '동의'와 같음</dd>
-            </dl>
-          </div>
-          <div class="opt off">
-            <h4>비공개</h4>
-            <dl>
-              <dt>공개 시점</dt><dd>영구적으로 검색·열람 차단</dd>
-              <dt>이런 경우</dt><dd>예외적인 경우<br><small>지도교수와 협의 필요</small></dd>
-              <dt>연구 실적</dt><dd>검색이 안 되어 인용 불가</dd>
-            </dl>
-          </div>
+
+          <h4>조건부동의 설정 순서</h4>
+          <ol class="rows">
+            <li><span class="k">01</span><div class="v">공개 동의 선택</div></li>
+            <li><span class="k">02</span><div class="v">공개 일자 설정</div></li>
+            <li><span class="k">03</span><div class="v">초록 포함(✓) 체크</div></li>
+            <li><span class="k">04</span><div class="v">사유 기재</div></li>
+          </ol>
+          <p class="note"><b>공개 일자</b> 저널 심사 중 그림(Figure) 중복이 우려되면 저널 출판 예정일 이후로 설정합니다.</p>
+          <p class="note"><b>초록</b> 초록은 공개로 유지해 주세요.</p>
+          <p class="note"><b>참고</b> 조건부동의는 시스템에 '동의'로 표시되지만, 공개 일자 전까지는 검색과 원문 서비스가 되지 않습니다.</p>
         </div>
-
-        <div class="key">
-          비공개를 선택하면 검색이 차단되어 인용할 수 없고, 추후 연구 실적 증빙에 불리합니다.
-          <small>공개를 미뤄야 한다면 비공개보다 조건부동의가 대체로 유리합니다.</small>
-        </div>
-
-        <h4>조건부동의 설정 순서</h4>
-        <ol class="rows">
-          <li><span class="k">01</span><div class="v">공개 동의 선택</div></li>
-          <li><span class="k">02</span><div class="v">공개 일자 설정</div></li>
-          <li><span class="k">03</span><div class="v">초록 포함(✓) 체크</div></li>
-          <li><span class="k">04</span><div class="v">사유 기재</div></li>
-        </ol>
-        <p class="note"><b>공개 일자 정하기</b> 저널 심사 중에 그림(Figure)이 겹칠까 걱정되면 저널 출판 예정일 이후로 잡으면 됩니다.</p>
-        <p class="note"><b>초록</b> 초록은 공개로 두어 주세요.</p>
-        <p class="note"><b>참고</b> 조건부동의는 시스템에 '동의'로 표시되지만, 공개 일자 전까지는 검색과 원문 서비스가 되지 않습니다.</p>
-      </div>
+      </details>
 
       <!-- ② AI 활용 동의 -->
-      <div class="sub" id="s5-2">
-        <h3>② AI 활용 동의</h3>
-        <p>내 논문을 AI 서비스에 활용하도록 허락할지 선택합니다.</p>
+      <details class="acc" id="s5-2">
+        <summary>
+          <span class="acc-num">②</span>
+          <span class="acc-title"><strong>AI 활용 동의</strong><small>논문을 AI 서비스에 활용하도록 허락할지 선택</small></span>
+          <span class="acc-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="acc-body">
+          <h4 style="margin-top:0">적용 범위</h4>
+          <dl class="defs">
+            <div><dt>어디서</dt><dd>도서관 홈페이지, RISS, 대학협정기관</dd></div>
+            <div><dt>무엇에</dt><dd>논문 요약, 다국어 번역, 질의응답, DB 구축, AI 모델 학습</dd></div>
+          </dl>
 
-        <dl class="defs">
-          <div><dt>어디서</dt><dd>도서관 홈페이지, RISS, 대학협정기관</dd></div>
-          <div><dt>무엇에</dt><dd>논문 요약, 다국어 번역, 질의응답, DB 구축, AI 모델 학습</dd></div>
-        </dl>
+          <h4>확인 사항</h4>
+          <ul>
+            <li>원문 공개 선택과 별도로 적용됩니다.</li>
+            <li>저작권은 계속 본인에게 있습니다.</li>
+            <li>논문 내용을 부당하게 바꾸거나 왜곡하는 이용은 허용되지 않습니다.</li>
+          </ul>
 
-        <ul>
-          <li>원문 공개 선택과 별도로 적용됩니다.</li>
-          <li>저작권은 계속 본인에게 있습니다.</li>
-          <li>논문 내용을 부당하게 바꾸거나 왜곡하는 이용은 허용되지 않습니다.</li>
-        </ul>
-
-        <div class="key">동의하지 않아도 학위 취득과 원문 공개에는 영향이 없습니다.</div>
-      </div>
+          <div class="key">동의하지 않아도 학위 취득과 원문 공개에는 영향이 없습니다.</div>
+        </div>
+      </details>
 
       <!-- ③ CCL -->
-      <div class="sub" id="s5-3">
-        <h3>③ CCL</h3>
-        <p>CCL은 다른 사람이 내 논문을 쓸 때 지켜야 할 이용조건 표시입니다. 원하는 조건의 기호가 들어간 항목을 고르면 됩니다.</p>
+      <details class="acc" id="s5-3">
+        <summary>
+          <span class="acc-num">③</span>
+          <span class="acc-title"><strong>CCL</strong><small>다른 사람이 내 논문을 쓸 때 지켜야 할 이용조건 표시</small></span>
+          <span class="acc-icon" aria-hidden="true">+</span>
+        </summary>
+        <div class="acc-body">
+          <h4 style="margin-top:0">CCL 종류</h4>
+          <div class="tbl-wrap">
+            <table aria-label="CCL 종류">
+              <thead><tr><th>기호</th><th>이름</th><th>뜻</th></tr></thead>
+              <tbody>
+                <tr><td class="code">BY</td><td class="name">저작자 표시</td><td>출처를 밝혀야 합니다. (기본 포함)</td></tr>
+                <tr><td class="code">NC</td><td class="name">비영리</td><td>영리 목적으로는 이용할 수 없습니다.</td></tr>
+                <tr><td class="code">ND</td><td class="name">변경금지</td><td>수정하여 이용할 수 없습니다.</td></tr>
+                <tr><td class="code">SA</td><td class="name">동일조건</td><td>수정한 결과물에도 같은 CCL을 적용해야 합니다.</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-        <div class="tbl-wrap">
-          <table aria-label="CCL 종류">
-            <thead><tr><th>기호</th><th>이름</th><th>뜻</th></tr></thead>
-            <tbody>
-              <tr><td class="code">BY</td><td class="name">저작자 표시</td><td>출처를 밝혀야 합니다. 모든 항목에 기본으로 들어갑니다.</td></tr>
-              <tr><td class="code">NC</td><td class="name">비영리</td><td>영리 목적으로는 이용할 수 없습니다.</td></tr>
-              <tr><td class="code">ND</td><td class="name">변경금지</td><td>수정하여 이용할 수 없습니다.</td></tr>
-              <tr><td class="code">SA</td><td class="name">동일조건</td><td>수정한 결과물에도 같은 CCL을 적용해야 합니다.</td></tr>
-            </tbody>
-          </table>
+          <h4>확인 사항</h4>
+          <ul>
+            <li>원하는 조건의 기호가 들어간 항목을 고르면 됩니다.</li>
+            <li>어떤 항목을 골라도 저작권은 본인에게 있습니다.</li>
+            <li>선택한 CCL은 제출 후에도 변경할 수 있습니다.</li>
+          </ul>
+
+          <div class="key">AI 활용에 동의하면 변경금지(ND) 항목은 선택할 수 없습니다.</div>
         </div>
-
-        <div class="key">AI 활용에 동의하면 변경금지(ND) 항목은 선택할 수 없습니다.</div>
-        <ul>
-          <li>어떤 항목을 골라도 저작권은 본인에게 있습니다.</li>
-          <li>선택한 CCL은 제출 후에도 바꿀 수 있습니다.</li>
-        </ul>
-      </div>
+      </details>
     </section>
 
     <!-- 6. 승인과 동의서 제출 -->
     <section class="section" id="section-6" aria-labelledby="s6-title">
       <div class="section-hd"><span class="section-num">6</span><h2 id="s6-title">승인과 동의서 제출</h2></div>
 
-      <div class="sub" style="margin-top:0">
+      <div class="sub first">
         <h3>관리자 승인</h3>
-        <p>제출하면 관리자가 검수한 뒤 승인합니다. 보통 <strong>1~2일</strong> 걸리고, 마감 직전에는 제출이 몰려 더 걸릴 수 있으니 여유 있게 제출해 주세요.</p>
+        <p>제출 후 관리자 검수와 승인까지 보통 <strong>1~2일</strong> 걸립니다. 마감 직전에는 제출이 몰려 지연될 수 있으니 여유 있게 제출해 주세요.</p>
       </div>
 
       <div class="sub">
-        <h3>제출 후 고칠 것이 생겼을 때</h3>
+        <h3>제출 후 수정</h3>
         <p>전화(279-2543)나 메일(<a href="mailto:ekdls6816@postech.ac.kr">ekdls6816@postech.ac.kr</a>)로 반송을 요청하면 직접 수정할 수 있습니다.</p>
       </div>
 
@@ -496,31 +542,31 @@ td.name{font-weight:700;white-space:nowrap}
         <ol class="rows">
           <li><span class="k">01</span><div class="v"><strong>출력</strong><br>dCollection 제출내역에서 저작권 동의서를 출력합니다.</div></li>
           <li><span class="k">02</span><div class="v"><strong>서명</strong><br>출력한 동의서에 서명합니다.</div></li>
-          <li><span class="k">03</span><div class="v"><strong>업로드</strong><br>서명한 동의서를 메일로 안내된 구글 폼에 올리면 모든 절차가 끝납니다.</div></li>
+          <li><span class="k">03</span><div class="v"><strong>업로드</strong><br>서명한 동의서를 메일로 안내된 구글 폼에 올리면 모든 절차가 완료됩니다.</div></li>
         </ol>
-        <p class="note">제출 확인서는 따로 발급하지 않습니다.</p>
+        <p class="note"><b>참고</b> 제출 확인서는 별도로 발급하지 않습니다.</p>
       </div>
     </section>
 
-    <!-- 7. 제출 후 -->
+    <!-- 7. 제출 후 참고사항 -->
     <section class="section" id="section-7" aria-labelledby="s7-title">
-      <div class="section-hd"><span class="section-num">7</span><h2 id="s7-title">제출 후</h2></div>
+      <div class="section-hd"><span class="section-num">7</span><h2 id="s7-title">제출 후 참고사항</h2></div>
 
-      <div class="sub" style="margin-top:0">
-        <h3>언제부터 검색되나요</h3>
+      <div class="sub first">
+        <h3>검색 반영 시기</h3>
         <p>승인 후 '서비스 중' 상태가 되면 아래 순서로 반영됩니다.</p>
         <ul class="rows">
           <li><span class="k wide">1일</span><div class="v"><a href="https://postech.dcollection.net/login" target="_blank" rel="noopener">dCollection</a>, <a href="https://oasis.postech.ac.kr/" target="_blank" rel="noopener">OASIS</a></div></li>
           <li><span class="k wide">3~4일</span><div class="v"><a href="https://www.riss.kr/index.do" target="_blank" rel="noopener">RISS</a></div></li>
           <li><span class="k wide">수일~수주</span><div class="v">도서관 홈페이지</div></li>
-          <li><span class="k wide">1주~1개월</span><div class="v">네이버, Google 등 외부 포털<small>수집 주기에 따라 다릅니다</small></div></li>
+          <li><span class="k wide">1주~1개월</span><div class="v">네이버, Google 등 외부 포털<small>수집 주기에 따라 다름</small></div></li>
         </ul>
-        <p class="note">제대로 등록됐는지는 dCollection에서 직접 검색해 보는 것이 가장 빠릅니다.</p>
+        <p class="note"><b>확인 방법</b> 등록 여부는 dCollection에서 직접 검색하는 것이 가장 빠릅니다.</p>
       </div>
 
       <div class="sub">
         <h3>학술지 투고와 자기표절</h3>
-        <p>대부분의 저널은 학위논문을 선행 출판물로 보지 않습니다. 이미 게재한 본인 논문을 학위논문에 넣을 때는 게재 저널의 출처를 분명히 적어 주세요. 그림 중복이 걱정되면 조건부동의로 공개 시점을 늦출 수 있습니다.</p>
+        <p>대부분의 저널은 학위논문을 선행 출판물로 보지 않습니다. 이미 게재한 본인 논문을 학위논문에 넣을 때는 게재 저널의 출처를 분명히 적어 주세요. 그림 중복이 우려되면 조건부동의로 공개 시점을 늦출 수 있습니다.</p>
       </div>
 
       <div class="sub">
@@ -538,53 +584,48 @@ td.name{font-weight:700;white-space:nowrap}
     <h2 class="faq-heading" id="faq-heading">자주 묻는 질문</h2>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a1" type="button">인쇄본도 내야 하나요?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-a" id="faq-a1" role="region"><div class="faq-a-inner"><p>아니요. 2026년 2월 졸업생부터 인쇄본 제출이 폐지되었습니다. dCollection에 파일을 올리고 구글 폼으로 저작권 동의서만 내면 됩니다.</p></div></div>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a1" type="button">인쇄본 제출 여부<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="faq-a1" role="region"><div class="faq-a-inner"><p>제출하지 않습니다. 2026년 2월 졸업생부터 인쇄본 제출이 폐지되었습니다. dCollection에 파일을 올리고 구글 폼으로 저작권 동의서만 내면 됩니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a2" type="button">로그인이 안 됩니다.<span class="faq-icon" aria-hidden="true">+</span></button>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a2" type="button">로그인 오류<span class="faq-icon" aria-hidden="true">+</span></button>
       <div class="faq-a" id="faq-a2" role="region"><div class="faq-a-inner"><p>졸업 정산 신청을 기간 내에 하지 않으면 로그인할 수 없습니다. 학번, 이름, 학과명, 전화번호, 이메일 주소를 담당자(<a href="mailto:ekdls6816@postech.ac.kr">ekdls6816@postech.ac.kr</a>)에게 보내 주시면 수동으로 등록해 드립니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a3" type="button">제출한 뒤에 내용을 고치고 싶어요.<span class="faq-icon" aria-hidden="true">+</span></button>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a3" type="button">제출 후 내용 수정<span class="faq-icon" aria-hidden="true">+</span></button>
       <div class="faq-a" id="faq-a3" role="region"><div class="faq-a-inner"><p>담당자(<a href="mailto:ekdls6816@postech.ac.kr">ekdls6816@postech.ac.kr</a>)에게 반송을 요청하면 직접 수정할 수 있습니다. 승인이 끝난 뒤에는 수정이 제한될 수 있으니 되도록 빨리 연락해 주세요.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a4" type="button">조건부동의(엠바고)는 어떻게 설정하나요?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a4" type="button">조건부동의(엠바고) 설정 방법<span class="faq-icon" aria-hidden="true">+</span></button>
       <div class="faq-a" id="faq-a4" role="region"><div class="faq-a-inner"><p>저작권 설정 화면에서 공개 동의 선택 → 공개 일자 설정 → 초록 포함 체크 → 사유 기재 순서로 진행합니다. 공개 일자는 6개월~3년 이내를 권장하며, 그 날짜 전까지는 검색과 원문 서비스가 되지 않습니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a5" type="button">AI 활용에 동의하지 않으면 불이익이 있나요?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a5" type="button">AI 활용 미동의 시 불이익<span class="faq-icon" aria-hidden="true">+</span></button>
       <div class="faq-a" id="faq-a5" role="region"><div class="faq-a-inner"><p>없습니다. 동의하지 않아도 학위 취득과 원문 공개에는 영향이 없습니다. 동의하는 경우에는 CCL에서 변경금지(ND) 항목을 선택할 수 없습니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a6" type="button">CCL은 나중에 바꿀 수 있나요?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-a" id="faq-a6" role="region"><div class="faq-a-inner"><p>네. 선택한 CCL은 제출 후에도 바꿀 수 있습니다. 어떤 항목을 골라도 저작권은 본인에게 있습니다.</p></div></div>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a6" type="button">제출 후 CCL 변경<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="faq-a6" role="region"><div class="faq-a-inner"><p>가능합니다. 선택한 CCL은 제출 후에도 변경할 수 있으며, 어떤 항목을 골라도 저작권은 본인에게 있습니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a7" type="button">한글(.hwp) 파일로 제출할 수 있나요?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-a" id="faq-a7" role="region"><div class="faq-a-inner"><p>아니요. 앞표지, 속표지, 승인서, 검인서, 본문을 하나로 합친 20MB 이하의 PDF 파일만 제출할 수 있습니다.</p></div></div>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a7" type="button">한글(.hwp) 파일 제출<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="faq-a7" role="region"><div class="faq-a-inner"><p>불가합니다. 앞표지, 속표지, 승인서, 검인서, 본문을 하나로 합친 20MB 이하의 PDF 파일만 제출할 수 있습니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a8" type="button">제출 확인서를 따로 받아야 하나요?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-a" id="faq-a8" role="region"><div class="faq-a-inner"><p>학술정보팀은 제출 확인서를 발급하지 않습니다. 승인 후 저작권 동의서를 출력해 서명하고 구글 폼에 올리면 모든 절차가 끝납니다.</p></div></div>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a8" type="button">제출 확인서 발급<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="faq-a8" role="region"><div class="faq-a-inner"><p>학술정보팀은 제출 확인서를 발급하지 않습니다. 승인 후 저작권 동의서를 출력해 서명하고 구글 폼에 올리면 모든 절차가 완료됩니다.</p></div></div>
     </div>
 
     <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a9" type="button">제출한 논문은 언제부터 검색되나요?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-a" id="faq-a9" role="region"><div class="faq-a-inner"><p>승인 후 dCollection과 OASIS는 1일 이내, RISS는 3~4일, 도서관 홈페이지는 수일~수주, 네이버·Google 등 외부 포털은 1주~1개월 정도 걸립니다.</p></div></div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" aria-expanded="false" aria-controls="faq-a10" type="button">이미 발표한 저널 논문을 학위논문에 넣으면 자기표절인가요?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-a" id="faq-a10" role="region"><div class="faq-a-inner"><p>대부분의 저널은 학위논문을 선행 출판물로 보지 않습니다. 게재한 저널의 출처를 학위논문에 분명히 적어 주세요. 그림 중복이 걱정되면 조건부동의로 공개 시점을 늦출 수 있습니다.</p></div></div>
+      <button class="faq-q" aria-expanded="false" aria-controls="faq-a9" type="button">저널 게재 논문의 학위논문 수록과 자기표절<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-a" id="faq-a9" role="region"><div class="faq-a-inner"><p>대부분의 저널은 학위논문을 선행 출판물로 보지 않습니다. 게재한 저널의 출처를 학위논문에 분명히 적어 주세요. 그림 중복이 우려되면 조건부동의로 공개 시점을 늦출 수 있습니다.</p></div></div>
     </div>
   </div>
 </section>
@@ -630,29 +671,32 @@ const spy = new IntersectionObserver(entries => {
 }, { rootMargin: '-72px 0px -62% 0px', threshold: 0 });
 document.querySelectorAll('.section').forEach(s => spy.observe(s));
 
-/* 체크리스트 (브라우저에 체크 상태 저장) */
-const CL_KEY = 'postech_cl_';
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
-  del(k){ try { localStorage.removeItem(k); } catch(e){} }
-};
-document.querySelectorAll('.cl-item').forEach(item => {
-  const key = CL_KEY + item.dataset.key;
-  if (store.get(key) === '1') item.classList.add('checked');
+/* 저작권 설정 아코디언: 목차나 주소(#s5-1 등)로 들어오면 해당 항목 펼치기 */
+function openAcc(id) {
+  const el = document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+}
+document.querySelectorAll('a[href^="#s5-"]').forEach(a => {
+  a.addEventListener('click', () => openAcc(a.getAttribute('href').slice(1)));
+});
+if (location.hash) openAcc(location.hash.slice(1));
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details.acc').forEach(d => d.open = true);
+});
+
+/* 체크리스트: 저장하지 않으므로 페이지를 열 때마다 빈 상태로 시작 */
+const clItems = document.querySelectorAll('.cl-item');
+clItems.forEach(item => {
   item.addEventListener('click', e => {
     e.preventDefault();
-    const next = !item.classList.contains('checked');
-    item.classList.toggle('checked', next);
-    store.set(key, next ? '1' : '0');
+    item.classList.toggle('checked');
   });
 });
 document.getElementById('clReset').addEventListener('click', () => {
-  document.querySelectorAll('.cl-item').forEach(item => {
-    item.classList.remove('checked');
-    store.del(CL_KEY + item.dataset.key);
-  });
+  clItems.forEach(item => item.classList.remove('checked'));
 });
+/* 이전 버전이 브라우저에 남긴 체크 기록 정리 */
+try { ['cl1','cl2','cl3','cl4','cl5'].forEach(k => localStorage.removeItem('postech_cl_' + k)); } catch (e) {}
 
 /* FAQ 아코디언 */
 document.querySelectorAll('.faq-q').forEach(btn => {
